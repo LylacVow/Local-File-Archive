@@ -85,50 +85,13 @@ if %errorlevel% neq 0 (
 
 :: ── 8. 完成 ──
 echo.
-echo  ══════════════════════════════════════════
+echo  ════════════════════════════════════════
 echo   部署完成！
 echo.
 echo   启动 GUI：双击 启动.bat
-echo   或运行：  python main.py
 echo   CLI模式：python cli.py check
 echo  ══════════════════════════════════════════
 echo.
-
-:: 更新启动脚本使其使用虚拟环境
-if not exist "启动.bat" goto :done
-findstr /c:"venv" "启动.bat" >nul 2>&1
-if %errorlevel% equ 0 goto :done
-
-:: 备份并创建带 venv 的启动脚本
-echo  [*] 更新启动脚本以使用虚拟环境...
-(
-echo @echo off
-echo chcp 65001 ^>nul 2^>^&1
-echo cd /d "%%~dp0"
-echo if not exist "logs" mkdir logs
-echo.
-echo if exist "venv\Scripts\pythonw.exe" ^(
-echo     start "" "venv\Scripts\pythonw.exe" main.py
-echo     exit /b
-echo ^)
-echo if exist "venv\Scripts\python.exe" ^(
-echo     start "" "venv\Scripts\python.exe" main.py
-echo     exit /b
-echo ^)
-echo.
-echo where pythonw ^>nul 2^>^&1
-echo if %%errorlevel%% equ 0 ^(
-echo     start "" pythonw main.py
-echo     exit /b
-echo ^)
-echo python main.py
-echo if %%errorlevel%% neq 0 ^(
-echo     echo.
-echo     echo  [错误] Local File Archive 启动失败
-echo     pause
-echo ^)
-) > "启动.bat"
-echo  [✓] 启动脚本已更新
 
 :done
 echo.

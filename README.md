@@ -20,6 +20,19 @@
 
 ---
 
+## 📋 环境要求
+
+| 依赖 | 最低要求 | 安装 |
+|------|---------|------|
+| Python | 3.9+ | [python.org](https://www.python.org/downloads/)（安装时勾选 **Add to PATH**） |
+| Git | 任意版本 | [git-scm.com](https://git-scm.com/) |
+| Ollama | 最新版 | [ollama.com](https://ollama.com) |
+| GPU | 可选 | NVIDIA 4GB+ 显存 |
+
+> 部署脚本会自动检查以上环境并给出提示。推荐模型 `qwen3-vl:8b`（多模态，首次使用时 Ollama 会自动下载）。
+
+---
+
 ## 🚀 一键部署（Windows）
 
 ```powershell
@@ -38,17 +51,6 @@ deploy.bat
 - 提示安装 Ollama 并拉取模型
 
 > 部署完成后双击 `启动.bat` 即可启动 GUI。
-
----
-
-## 📋 环境要求
-
-| 依赖 | 最低要求 | 推荐 |
-|------|---------|------|
-| Python | 3.9+ | 3.10+ |
-| Ollama | 最新版 | [ollama.com](https://ollama.com) |
-| GPU | 可选 | NVIDIA 4GB+ 显存 |
-| 模型 | `qwen3:latest` | `qwen3-vl:8b`（多模态） |
 
 ---
 
@@ -131,7 +133,7 @@ python cli.py index --search 关键词   # 搜索索引
 ## 🏗️ 项目结构
 
 ```
-FileAI/
+Local-File-Archive/
 ├── main.py                 # GUI 启动入口
 ├── cli.py                  # 命令行入口
 ├── deploy.bat              # 一键部署脚本
