@@ -1,0 +1,80 @@
+# Local File Archive 配置文件
+# 复制此文件为 settings.yaml 后根据你的环境修改
+
+ollama:
+  base_url: "http://localhost:11434"
+  # 主力模型：多模态，用于图文理解和文本分类
+  vision_model: "qwen3-vl:8b"
+  # 轻量文本模型：纯文本快速分类（无图片时优先）
+  text_model: "qwen3:latest"
+  # 推理超时（秒）
+  timeout: 120
+  # 每次请求最大token
+  max_tokens: 2048
+
+paths:
+  # 待整理的源目录（可以是多个）
+  source_dirs:
+    - "D:/Documents"
+  # 整理后的目标根目录
+  output_dir: "D:/Documents/Organized"
+  # 分类缓存数据库路径（留空则默认 logs/cache.db）
+  cache_db: ""
+  # 操作日志路径（留空则默认 logs/fileai.log）
+  log_file: ""
+  # 分类索引文件路径（留空则默认 {output_dir}/index.yaml）
+  index_file: ""
+
+scan:
+  # 支持的文件格式
+  extensions:
+    - ".pdf"
+    - ".docx"
+    - ".doc"
+    - ".xlsx"
+    - ".xls"
+    - ".pptx"
+    - ".ppt"
+    - ".tex"
+  # 忽略的目录名
+  ignore_dirs:
+    - "node_modules"
+    - ".git"
+    - "__pycache__"
+    - "Organized"
+  # 最小文件大小（字节，小于此值跳过）
+  min_file_size: 1024
+
+sampling:
+  # 大文件阈值（字节，超过则启用抽样）
+  large_file_threshold: 5242880  # 5MB
+  # 抽样：取前N页
+  head_pages: 3
+  # 抽样：随机取中间N页
+  random_middle_pages: 2
+  # 抽样：取最后N页
+  tail_pages: 1
+  # 每页提取的最大字符数
+  max_chars_per_page: 800
+  # 视觉识别时转换图片的DPI
+  image_dpi: 150
+
+classification:
+  # 分类置信度阈值（低于此值标记为"待确认"）
+  confidence_threshold: 0.65
+  # 是否启用视觉识别（PDF/PPT图文混合时）
+  enable_vision: true
+  # 视觉识别：每次发送最多几张图片
+  max_images_per_request: 3
+  # 是否跳过已分类的文件（依赖缓存）
+  skip_cached: true
+
+organizer:
+  # 操作模式：固定 copy（仅复制，不修改源文件）
+  mode: "copy"
+  # 是否保留原始目录结构作为子目录
+  preserve_relative_path: false
+  # 文件名冲突时的处理：rename（自动重命名）或 skip（跳过）
+  conflict_strategy: "rename"
+  # dry_run：True=只预览不执行，False=实际执行
+  dry_run: true
